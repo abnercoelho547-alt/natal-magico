@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natal Mágico ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap');
+:root{--red:#b51f35;--deep:#681426;--green:#0c573e;--gold:#f5c967;--cream:#fff8e9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#fff;background:radial-gradient(ellipse at 50% 0%,#176447 0,#082f28 48%,#061d1d 100%);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.flake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+header{min-height:94vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 20px 55px;position:relative;overflow:hidden}
+header:before,header:after{content:'✦';position:absolute;color:var(--gold);font-size:34px;animation:twinkle 2s infinite alternate}header:before{top:17%;left:14%}header:after{right:15%;top:28%;animation-delay:1s}@keyframes twinkle{to{opacity:.25;transform:scale(.65)}}
+.hero{max-width:850px;position:relative;z-index:1}.eyebrow{letter-spacing:4px;text-transform:uppercase;color:#f6d88c;font-size:.75rem;font-weight:800}.hero h1{font-family:'Mountains of Christmas',cursive;font-size:clamp(4rem,12vw,8.5rem);line-height:.9;margin:22px 0;color:#fff4d9;text-shadow:0 5px 0 #a82c3d,0 12px 35px #0008}.hero p{font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.8;color:#e6f3e9;max-width:650px;margin:24px auto 30px}
+.tree{font-size:clamp(5rem,13vw,9rem);filter:drop-shadow(0 12px 12px #0006);animation:sway 4s ease-in-out infinite}@keyframes sway{50%{transform:rotate(2deg) translateY(-5px)}}
+.btn{display:inline-block;border:0;border-radius:999px;background:linear-gradient(135deg,#f9d982,#e8ad43);color:#4c2915;padding:14px 25px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 7px 0 #99632c;transition:.2s}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 0 #99632c}.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #99632c}
+section{padding:70px 20px}.section-inner{max-width:1050px;margin:auto}.section-title{text-align:center;font-family:'Mountains of Christmas',cursive;font-size:clamp(2.6rem,6vw,4.2rem);color:#ffe7a9;margin:0 0 12px}.section-sub{text-align:center;color:#cde4d4;margin:0 auto 36px;max-width:650px;line-height:1.7}
+.wish{background:linear-gradient(135deg,#a51f36,#73162d);border:1px solid #f5c96766;border-radius:28px;padding:38px;text-align:center;box-shadow:0 20px 60px #0003}.wish .big{font-size:3rem}.wish h2{font-family:'Mountains of Christmas',cursive;font-size:2.7rem;margin:10px}.wish p{color:#ffe9e5;line-height:1.8;max-width:700px;margin:12px auto}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.game{background:#fff9ed;color:#26352b;border-radius:22px;padding:22px;box-shadow:0 12px 35px #0003;border:2px solid #f3d28a}.game h3{margin:0 0 8px;color:#8e1e32;font-size:1.35rem}.game p{color:#66736a;font-size:.92rem;line-height:1.5}.game button,.game input{font:inherit}.game button{border:0;border-radius:12px;background:#0d6548;color:white;padding:10px 14px;font-weight:700;cursor:pointer;margin:4px}.game button:hover{background:#0a4b36}.game .secondary{background:#a9253b}.game .status{font-weight:700;color:#176044;min-height:25px;margin:12px 0 4px}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.memory-grid button{margin:0;padding:0;aspect-ratio:1;font-size:1.5rem;background:#176044;border:2px solid #e7c879}.memory-grid button.open{background:#fff0c9;color:#8b1e33}.memory-grid button.matched{background:#d7efda;color:#176044}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:220px;margin:14px auto}.ttt button{aspect-ratio:1;font-size:1.7rem;margin:0;background:#e8f0e7;color:#8c1f34;border:2px solid #b9d3bd}
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.gift-grid button{font-size:2rem;padding:12px 4px;background:#a9253b}
+input[type=number]{width:90px;padding:10px;border:2px solid #d6c9a8;border-radius:10px}
+footer{text-align:center;padding:40px 20px;color:#c3d9ca;border-top:1px solid #ffffff20}footer span{color:#f5cf70}
+.garland{height:26px;background:repeating-linear-gradient(110deg,transparent 0 18px,#d5b65c 19px 21px,transparent 22px 40px);opacity:.8}
+@media(max-width:560px){.wish{padding:26px 20px}.game{padding:18px}section{padding:55px 16px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="garland"></div>
+<header>
+ <div class="hero">
+  <div class="eyebrow">✧ Uma época de amor, luz e magia ✧</div>
+  <div class="tree">🎄</div>
+  <h1>Feliz Natal!</h1>
+  <p>Que a magia do Natal encha seu coração de alegria, sua casa de carinho e seus dias de esperança. Que nunca faltem motivos para sorrir, abraços apertados e momentos especiais ao lado de quem você ama.</p>
+  <a class="btn" href="#jogos">🎁 Entrar na diversão</a>
+ </div>
+</header>
+<section>
+ <div class="section-inner">
+  <div class="wish"><div class="big">🎅🏻 ✨ 🎁</div><h2>Um Natal mágico para você!</h2><p>Mais do que presentes, que esta noite traga paz. Mais do que luzes, que brilhe a esperança. E mais do que uma data, que o espírito natalino continue vivo em cada gesto de amor durante todo o ano.</p><p><strong>Com carinho, um Feliz Natal! ❤️</strong></p></div>
+ </div>
+</section>
+<section id="jogos">
+ <div class="section-inner">
+  <h2 class="section-title">Vila dos Jogos de Natal</h2>
+  <p class="section-sub">A diversão chegou! Escolha um jogo, desafie sua sorte e espalhe um pouquinho mais de magia natalina. 🎄</p>
+  <div class="games">
+   <article class="game">
+    <h3>🧠 Memória Natalina</h3><p>Encontre os pares de símbolos natalinos. Tente usar o menor número de jogadas!</p>
+    <div class="memory-grid" id="memory"></div><div class="status" id="memoryStatus">Encontre os 6 pares!</div>
+    <button class="secondary" onclick="newMemory()">↻ Reiniciar</button>
+   </article>
+   <article class="game">
+    <h3>❄️ Jogo da Velha</h3><p>Você é o ❄️. Faça uma linha antes do Papai Noel! Dois jogadores podem jogar no mesmo aparelho.</p>
+    <div class="ttt" id="ttt"></div><div class="status" id="tttStatus">Sua vez: ❄️</div>
+    <button class="secondary" onclick="resetTtt()">↻ Reiniciar</button>
+   </article>
+   <article class="game">
+    <h3>🔔 Acerte o número</h3><p>O duende escolheu um número secreto entre 1 e 50. Você consegue descobrir?</p>
+    <div><input id="guess" type="number" min="1" max="50" placeholder="1–50"><button onclick="checkGuess()">Tentar</button></div>
+    <div class="status" id="guessStatus">Faça seu primeiro palpite!</div><button class="secondary" onclick="newGuess()">Novo número</button>
+   </article>
+   <article class="game">
+    <h3>🎁 Escolha um presente</h3><p>Tem uma surpresa escondida em um dos presentes. Escolha apenas um e descubra sua mensagem!</p>
+    <div class="gift-grid" id="gifts">
+     <button onclick="openGift(0)">🎁</button><button onclick="openGift(1)">🎁</button><button onclick="openGift(2)">🎁</button>
+     <button onclick="openGift(3)">🎁</button><button onclick="openGift(4)">🎁</button><button onclick="openGift(5)">🎁</button>
+    </div><div class="status" id="giftStatus">Qual será o presente especial?</div><button class="secondary" onclick="resetGifts()">↻ Embaralhar</button>
+   </article>
+   <article class="game">
+    <h3>⚡ Clique na estrela</h3><p>Clique na estrela o máximo que conseguir em 10 segundos. Preparado?</p>
+    <div style="font-size:2.6rem;text-align:center;margin:12px" id="star">⭐</div>
+    <div class="status" id="clickStatus">Pontos: 0 · Tempo: 10s</div>
+    <button onclick="startClickGame()" id="startClick">Começar!</button><button class="secondary" onclick="hitStar()" id="hitStar" disabled>⭐ Clique!</button>
+   </article>
+   <article class="game">
+    <h3>🎄 Quiz de Natal</h3><p id="quizQuestion">Qual destes personagens entrega presentes na noite de Natal?</p>
+    <div id="quizOptions"></div><div class="status" id="quizStatus">Responda e teste seus conhecimentos!</div>
+    <button class="secondary" onclick="nextQuiz()">Próxima pergunta ↗</button>
+   </article>
+  </div>
+ </div>
+</section>
+<footer>Feito com <span>❤</span> e magia natalina · Que seu Natal seja inesquecível! 🎄</footer>
+<script>
+// Neve animada
+const snow=document.getElementById('snow');for(let i=0;i<55;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✧';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*15)+'px';f.style.animationDuration=(7+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+// Memória
+const symbols=['🎅','🎄','🎁','🔔','⛄','⭐'];let cards=[],first=null,lock=false,matches=0,moves=0;
+function newMemory(){cards=[...symbols,...symbols].sort(()=>Math.random()-.5);first=null;lock=false;matches=0;moves=0;document.getElementById('memoryStatus').textContent='Encontre os 6 pares!';drawMemory()}
+function drawMemory(){let el=document.getElementById('memory');el.innerHTML='';cards.forEach((s,i)=>{let b=document.createElement('button');b.textContent=(s===null||document.querySelector('#memory button[data-i="'+i+'"]')?.classList.contains('matched'))?s||'': '❔';b.dataset.i=i;if(s===null)b.className='matched';b.onclick=()=>flip(i,b);el.appendChild(b)})}
+function flip(i,b){if(lock||cards[i]===null||b.classList.contains('open')||b.classList.contains('matched'))return;b.textContent=cards[i];b.classList.add('open');if(first===null){first={i,b};return}moves++;if(cards[first.i]===cards[i]){first.b.classList.add('matched');b.classList.add('matched');cards[first.i]=null;cards[i]=null;matches++;first=null;document.getElementById('memoryStatus').textContent=matches===6?`🎉 Você venceu em ${moves} jogadas!`:`Pares: ${matches}/6 · Jogadas: ${moves}`}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.b.textContent='❔';b.textContent='❔';prev.b.classList.remove('open');b.classList.remove('open');lock=false},750);document.getElementById('memoryStatus').textContent=`Jogadas: ${moves}`}}
+newMemory();
+// Jogo da velha
+let board=Array(9).fill(''),turn='❄️',ended=false;function renderTtt(){let el=document.getElementById('ttt');el.innerHTML='';board.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>playTtt(i);el.appendChild(b)})}
+function playTtt(i){if(ended||board[i])return;board[i]=turn;let win=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(a=>a.every(n=>board[n]===turn));if(win){ended=true;document.getElementById('tttStatus').textContent=`🎉 ${turn} venceu!`}else if(board.every(Boolean)){ended=true;document.getElementById('tttStatus').textContent='Empate natalino!'}else{turn=turn==='❄️'?'🎅':'❄️';document.getElementById('tttStatus').textContent=`Vez de ${turn}`}renderTtt()}
+function resetTtt(){board=Array(9).fill('');turn='❄️';ended=false;document.getElementById('tttStatus').textContent='Sua vez: ❄️';renderTtt()}resetTtt();
+// Adivinhação
+let secret;function newGuess(){secret=Math.ceil(Math.random()*50);document.getElementById('guess').value='';document.getElementById('guessStatus').textContent='Novo número escolhido. Boa sorte!'}function checkGuess(){let v=Number(document.getElementById('guess').value),s=document.getElementById('guessStatus');if(!v||v<1||v>50){s.textContent='Digite um número de 1 a 50.';return}if(v===secret)s.textContent='🎉 Acertou! O duende está impressionado!';else s.textContent=v<secret?'É maior! Tente novamente.':'É menor! Tente novamente.'}newGuess();
+// Presentes
+let lucky=0;function resetGifts(){lucky=Math.floor(Math.random()*6);document.querySelectorAll('#gifts button').forEach(b=>{b.textContent='🎁';b.disabled=false});document.getElementById('giftStatus').textContent='Qual será o presente especial?'}function openGift(i){let btn=document.querySelectorAll('#gifts button')[i];if(btn.disabled)return;btn.disabled=true;if(i===lucky){btn.textContent='🌟';document.getElementById('giftStatus').textContent='Você encontrou! Seu presente é um desejo de muita felicidade! ❤️'}else{btn.textContent='🧦';document.getElementById('giftStatus').textContent='Quase! Esse tem uma meia quentinha. Tente outro!'}}resetGifts();
+// Clique
+let points=0,time=10,timer=null;function startClickGame(){clearInterval(timer);points=0;time=10;document.getElementById('hitStar').disabled=false;document.getElementById('startClick').disabled=true;document.getElementById('clickStatus').textContent='Pontos: 0 · Tempo: 10s';timer=setInterval(()=>{time--;document.getElementById('clickStatus').textContent=`Pontos: ${points} · Tempo: ${time}s`;if(time<=0){clearInterval(timer);document.getElementById('hitStar').disabled=true;document.getElementById('startClick').disabled=false;document.getElementById('clickStatus').textContent=`⏰ Tempo! Você fez ${points} pontos!`}},1000)}function hitStar(){if(time>0){points++;document.getElementById('clickStatus').textContent=`Pontos: ${points} · Tempo: ${time}s`}}
+ // Quiz
+const questions=[['Qual personagem entrega presentes na noite de Natal?',['Papai Noel','Coelho da Páscoa','Fada do dente'],0],['Qual é a cor tradicional do nariz do Rudolph?',['Azul','Vermelho','Verde'],1],['Em qual mês comemoramos o Natal?',['Outubro','Dezembro','Janeiro'],1],['O que costuma ficar no topo da árvore?',['Uma estrela','Um sapato','Uma colher'],0],['Qual animal puxa o trenó do Papai Noel?',['Cavalos-marinhos','Renas','Pinguins'],1]];let qi=0,answered=false;function renderQuiz(){let q=questions[qi];document.getElementById('quizQuestion').textContent=q[0];let el=document.getElementById('quizOptions');el.innerHTML='';q[1].forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{if(answered)return;answered=true;document.getElementById('quizStatus').textContent=i===q[2]?'🎉 Resposta certa!':'Ops! A resposta era: '+q[1][q[2]];};el.appendChild(b)});document.getElementById('quizStatus').textContent='Escolha uma resposta!';answered=false}function nextQuiz(){qi=(qi+1)%questions.length;renderQuiz()}renderQuiz();
+</script>
+</body></html>
